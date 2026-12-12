@@ -1,0 +1,28 @@
+{
+  "说明": "仅为用户授权编程后的参数示例，不会自动执行。先查询实际deviceId和编程目录parentNodeId，并查重。输出仅为离线FB示例，不运行PLC。",
+  "创建": {
+    "tool": "ifa_st_function_block_create",
+    "arguments": {
+      "deviceId": "<从ifa_plcs_list取得的真实PLC_ID>",
+      "parentNodeId": "<从ifa_program_nodes或工程树取得的真实父节点ID>",
+      "sTFunctionBlock": {
+        "language": "sT",
+        "type": "functionBlock",
+        "programUnit": {
+          "name": "FB_DSH_AddOne",
+          "programLanguage": "sT",
+          "programType": "functionBlock",
+          "variablesGroups": [
+            {"type": "inputVars", "variables": [{"name": "iInput", "type": "DINT"}]},
+            {"type": "outputVars", "variables": [{"name": "iOutput", "type": "DINT"}]}
+          ]
+        },
+        "body": "iOutput := iInput + 1;"
+      }
+    }
+  },
+  "读回": {"tool": "ifa_st_function_block_get", "arguments": {"deviceId": "<同一个PLC_ID>", "nodeId": "<创建结果的data_ID>"}},
+  "更新": {"tool": "ifa_st_function_block_update", "arguments": {"deviceId": "<同一个PLC_ID>", "nodeId": "<同一个FB_ID>", "sTFunctionBlock": {"body": "iOutput := iInput + 2;"}}},
+  "编译": {"tool": "ifa_compile", "arguments": {"deviceId": "<同一个PLC_ID>"}},
+  "原位保存": {"tool": "ifa_project_save", "arguments": {}}
+}

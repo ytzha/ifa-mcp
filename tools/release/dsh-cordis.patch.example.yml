@@ -1,0 +1,18 @@
+# Replace command and cwd, or use Generate-Config.ps1 to generate absolute paths.
+# Merge into the intended DSH profile's patch list; preserve existing entries.
+- insert:
+    - id: ifa-mcp-client
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: ifa
+        command: 'D:/Tools/ifa-mcp/ifa-mcp.exe'
+        args: []
+        cwd: 'D:/Tools/ifa-mcp'
+        env:
+          IFA_PHASE: P2
+          IFA_CLIENT_PROFILE: dsh
+        failOnStartupError: true
+        toolCallTimeoutMs: 120000
+        reconnect:
+          enabled: false

@@ -1,0 +1,7 @@
+{
+  "endpoint": "http://127.0.0.1:9000",
+  "timeoutMs": 5000,
+  "maxResponseBytes": 16777216,
+  "ifaInstallDir": "C:\\Inovance\\iFA Evolution",
+  "profile": "ifa-1.5.2.5"
+}

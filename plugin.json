@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ifa-mcp",
+  "version": "0.6.2",
+  "description": "Local iFA engineering editing, PLC configuration, compilation and optional Modbus debugging",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "iFA MCP",
+        "shortDescription": "iFA工程编辑、PLC组态与编译",
+        "longDescription": "P0/P1/P2及P2S本机接口，默认123工具。支持工程编辑、从站/伺服、轴创建绑定请求及IO映射；需自备本地协议，运行时支持取决于 iFA 版本。可选 Modbus 主站调试。HMI暂缓，XML实际交换受限。",
+        "capabilities": []
+      }
+    }
+  }
+}

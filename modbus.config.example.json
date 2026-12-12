@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "endpoint": {
+    "host": "",
+    "port": 502,
+    "unit_id": 255,
+    "timeout_s": 3
+  },
+  "variables": [],
+  "project_memory": {
+    "coverage": "partial",
+    "revision": "replace-with-your-project-reference",
+    "variables": []
+  },
+  "debug_write_allowlist": []
+}

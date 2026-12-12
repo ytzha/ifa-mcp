@@ -1,0 +1,15 @@
+# Merge this row into the intended DSH profile's cordis.patch.yml.
+# Replace both executable paths. This connects MCP; it does not itself run a model.
+- insert:
+    - id: ifa-mcp-client
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: ifa
+        command: 'C:/path/to/node.exe'
+        args: ['C:/path/to/ifa-mcp/server/index.mjs']
+        env:
+          IFA_PHASE: P2
+          IFA_CLIENT_PROFILE: dsh
+        failOnStartupError: true
+        toolCallTimeoutMs: 120000
